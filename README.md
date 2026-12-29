@@ -2,6 +2,15 @@
 
 A small web app where people trade skills instead of paying for courses. Each member lists what they can teach and what they want to learn, and the app suggests other members whose skills line up.
 
+## Features
+
+- Register and sign in. The session is a signed token in an httpOnly cookie.
+- A profile with two skill lists: what you can teach and what you want to learn, each with a level.
+- Matches, scored on overlap in both directions, with a sentence that says why each person came up.
+- Direct messages between two members.
+- A stats page showing which skills are asked for most.
+- A handful of sample members seeded on first start, so the app is not empty.
+
 ## Requirements
 
 - Node.js 20 or newer
