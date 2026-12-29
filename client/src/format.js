@@ -1,4 +1,3 @@
-// SQLite hands back "2026-12-29 14:05:00" in UTC, so add the T and the Z before parsing.
 export function formatWhen(value) {
   if (!value) return '';
   const date = new Date(value.replace(' ', 'T') + 'Z');

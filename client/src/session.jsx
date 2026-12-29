@@ -16,7 +16,6 @@ export function SessionProvider({ children }) {
         if (!cancelled) setUser(data.user);
       })
       .catch(() => {
-        // 401 here just means nobody is signed in yet.
         if (!cancelled) setUser(null);
       })
       .finally(() => {

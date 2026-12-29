@@ -11,6 +11,18 @@ A small web app where people trade skills instead of paying for courses. Each me
 - A stats page showing which skills are asked for most.
 - A handful of sample members seeded on first start, so the app is not empty.
 
+## Screenshots
+
+The app running locally, with the sample members seeded on first start.
+
+![The landing page](screenshots/home.png)
+
+![Match suggestions](screenshots/matches.png)
+
+![A conversation](screenshots/messages.png)
+
+![Which skills are asked for most](screenshots/stats.png)
+
 ## Requirements
 
 - Node.js 20 or newer
