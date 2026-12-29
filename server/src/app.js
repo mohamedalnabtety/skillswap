@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import express from 'express';
+import { config } from './config.js';
+import { checkOrigin, securityHeaders } from './middleware/security.js';
 import authRoutes from './routes/auth.js';
 import matchRoutes from './routes/matches.js';
 import meRoutes from './routes/me.js';
@@ -16,8 +18,15 @@ const clientDist = path.join(here, '..', '..', 'client', 'dist');
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+
+  if (config.isProduction) {
+    app.set('trust proxy', 1);
+  }
+
+  app.use(securityHeaders);
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
+  app.use(checkOrigin);
 
   app.use('/api/auth', authRoutes);
   app.use('/api/me', meRoutes);

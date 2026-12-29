@@ -1,13 +1,9 @@
-// Suggestions come from two directions: skills they want that I offer, and
-// skills I want that they offer. A shared goal on its own is a weaker signal.
 const WEIGHT = {
   theyWantFromMe: 3,
   iWantFromThem: 3,
   sharedGoal: 1,
 };
 
-// Maps the lowercased name to the spelling the member used, so the page can
-// show "JavaScript" rather than "javascript".
 function index(list) {
   const map = new Map();
   for (const entry of list || []) {

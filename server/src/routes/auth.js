@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { db } from '../db/index.js';
+import { rateLimit } from '../lib/rateLimit.js';
 import { hashPassword, verifyPassword } from '../lib/password.js';
 import { checkEmail, checkPassword, cleanText, requireFields } from '../lib/validate.js';
 import { profileOf } from '../lib/users.js';
@@ -7,7 +8,19 @@ import { clearSessionCookie, requireAuth, setSessionCookie, signSession } from '
 
 const router = Router();
 
-router.post('/register', (req, res) => {
+const signUpLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  message: 'Too many accounts created from this address. Try again later.',
+});
+
+const signInLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many sign in attempts. Wait a few minutes and try again.',
+});
+
+router.post('/register', signUpLimit, (req, res) => {
   const problem = requireFields(req.body, ['name', 'email', 'password']);
   if (problem) {
     return res.status(400).json({ error: problem });
@@ -39,7 +52,7 @@ router.post('/register', (req, res) => {
   return res.status(201).json({ user: profileOf(result.lastInsertRowid) });
 });
 
-router.post('/login', (req, res) => {
+router.post('/login', signInLimit, (req, res) => {
   const problem = requireFields(req.body, ['email', 'password']);
   if (problem) {
     return res.status(400).json({ error: problem });

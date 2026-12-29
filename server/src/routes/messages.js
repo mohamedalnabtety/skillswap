@@ -1,10 +1,17 @@
 import { Router } from 'express';
 import { db } from '../db/index.js';
+import { rateLimit } from '../lib/rateLimit.js';
 import { cleanText } from '../lib/validate.js';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 const MAX_BODY = 1000;
+
+const sendLimit = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: 'You are sending messages faster than people can read them.',
+});
 
 router.use(requireAuth);
 
@@ -61,7 +68,7 @@ router.get('/:userId', (req, res) => {
   res.json({ partner, messages });
 });
 
-router.post('/', (req, res) => {
+router.post('/', sendLimit, (req, res) => {
   const to = Number(req.body.to);
   const body = cleanText(req.body.body, MAX_BODY);
 

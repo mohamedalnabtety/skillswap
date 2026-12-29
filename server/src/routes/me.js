@@ -42,7 +42,6 @@ router.patch('/', (req, res) => {
   return res.json({ user: profileOf(req.userId) });
 });
 
-// Replaces both lists in one go, which is how the profile form sends them.
 router.put('/skills', (req, res) => {
   const teach = Array.isArray(req.body.teach) ? req.body.teach : [];
   const learn = Array.isArray(req.body.learn) ? req.body.learn : [];

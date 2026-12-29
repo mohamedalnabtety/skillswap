@@ -2,7 +2,10 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config.js';
 
 export function signSession(userId) {
-  return jwt.sign({ sub: String(userId) }, config.jwtSecret, { expiresIn: `${config.sessionDays}d` });
+  return jwt.sign({ sub: String(userId) }, config.jwtSecret, {
+    algorithm: 'HS256',
+    expiresIn: `${config.sessionDays}d`,
+  });
 }
 
 export function setSessionCookie(res, token) {
@@ -25,7 +28,7 @@ export function requireAuth(req, res, next) {
   }
 
   try {
-    const payload = jwt.verify(token, config.jwtSecret);
+    const payload = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] });
     req.userId = Number(payload.sub);
     return next();
   } catch {

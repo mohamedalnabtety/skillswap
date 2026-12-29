@@ -13,7 +13,6 @@ CREATE TABLE IF NOT EXISTS skills (
   name TEXT NOT NULL UNIQUE COLLATE NOCASE
 );
 
--- kind is 'teach' for a skill the member offers, 'learn' for one they want.
 CREATE TABLE IF NOT EXISTS user_skills (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
